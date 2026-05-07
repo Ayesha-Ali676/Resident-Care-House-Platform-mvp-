@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@layer base {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-surface-100 text-surface-800;
+  }
+  body.dark { @apply bg-surface-900 text-surface-200; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-surface-400; }
+  .dark ::-webkit-scrollbar-thumb { @apply bg-surface-600; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 dark:bg-surface-800/90 backdrop-blur-md rounded-xl border border-surface-300/50 dark:border-surface-700/50 shadow-glass;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:shadow-glass-lg hover:-translate-y-0.5 hover:border-primary-400/30;
+  }
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary-700 via-primary-500 to-accent-500;
+  }
+  .gradient-accent {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600;
+  }
+  .status-critical { @apply bg-danger-50 text-danger-500 border border-danger-300; }
+  .status-warning { @apply bg-warn-50 text-warn-500 border border-warn-300; }
+  .status-stable { @apply bg-accent-50 text-accent-600 border border-accent-200; }
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-600 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply bg-transparent border-[1.5px] border-surface-300 dark:border-surface-600 text-surface-600 dark:text-surface-300 font-semibold py-2.5 px-5 rounded-lg transition-all duration-200 hover:bg-surface-100 dark:hover:bg-surface-700;
+  }
+  .btn-danger {
+    @apply bg-danger-500 hover:bg-danger-600 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-surface-600 dark:text-surface-400 font-medium py-2 px-4 rounded-lg transition-all duration-200 hover:bg-surface-100 dark:hover:bg-surface-700;
+  }
+  .input-field {
+    @apply w-full py-2.5 px-3.5 rounded-lg border-[1.5px] border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800 text-surface-800 dark:text-surface-200 text-sm font-medium outline-none transition-all duration-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 placeholder:text-surface-400;
+  }
+  .label-field {
+    @apply block text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wider mb-1.5;
+  }
+}
